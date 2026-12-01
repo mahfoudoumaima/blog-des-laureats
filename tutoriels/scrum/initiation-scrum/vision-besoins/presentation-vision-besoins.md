@@ -23,6 +23,24 @@ title: Vision Produit &amp; User Stories
 
 ---
 
+# Introduction
+
+Avant de développer une application, il est important de comprendre à qui elle s’adresse et quels besoins elle doit satisfaire.
+
+Cette présentation définit la vision d’une plateforme de gestion des produits, décrit ses utilisateurs et transforme leurs besoins en fonctionnalités concrètes.
+
+---
+
+# Plan de la présentation
+
+1. Présenter la vision du produit.
+2. Identifier les personas et leurs besoins.
+3. Découvrir les User Stories et leurs critères d’acceptation.
+4. Définir les fonctionnalités du MVP.
+5. Présenter les évolutions futures.
+
+---
+
 # 1. Vision Produit
 
 Créer une plateforme web responsive qui permet aux clients de consulter et d’acheter facilement des produits organisés par catégories.
