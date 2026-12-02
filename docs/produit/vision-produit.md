@@ -1,43 +1,50 @@
- # Vision Produit : Blog des Lauréats
-
+# Vision Produit : Blog des Lauréats
 ## 1. Vision Produit
+Le **Blog des Lauréats** est une plateforme web qui partage les expériences et les réussites des anciens étudiants de Solicode Tanger.
+### Problème identifié
 
-Le Blog des Lauréats est un site web qui partage les expériences des anciens étudiants de Solicode Tanger.
-
-**Problème :**
 - Les réussites des anciens étudiants sont peu connues.
 - Les étudiants ont besoin de conseils et d'inspiration.
-- Les informations sont dispersées sur les réseaux sociaux.
+- Les expériences sont dispersées sur les réseaux sociaux.
 
-**Public cible :**
-- Les lauréats.
-- Les étudiants.
-- L'équipe pédagogique.
+### Public cible
 
-**Proposition de valeur :**
+- **Les lauréats :** partager leurs expériences.
+- **Les étudiants :** lire des témoignages et trouver des conseils.
+- **L'équipe pédagogique :** gérer et suivre les publications.
 
-Un espace pour partager les expériences, les conseils et les réussites professionnelles.
+### Proposition de valeur
+
+Un espace simple et organisé pour partager les expériences, les conseils et les réussites professionnelles.
 
 ---
 
-## 2. Elevator Pitch (Geoffrey Moore)
+## 2. Elevator Pitch — Geoffrey Moore
 
-Pour les lauréats et les étudiants de Solicode, qui veulent partager ou découvrir des expériences professionnelles, le **Blog des Lauréats** est une plateforme web qui permet de publier et lire des témoignages et des conseils.
+| Élément | Réponse |
+|---|---|
+| Pour qui ? | Les lauréats et les étudiants de Solicode. |
+| Quel besoin ? | Partager et découvrir des expériences professionnelles. |
+| Quel produit ? | Le Blog des Lauréats. |
+| Quel bénéfice ? | Lire des témoignages et trouver des conseils. |
+| Quelle différence ? | Un espace dédié à Solicode, contrairement aux réseaux sociaux. |
 
-Contrairement aux réseaux sociaux, notre plateforme regroupe les articles dans un seul espace organisé et dédié à Solicode.
+### Présentation complète
+
+Pour les lauréats et les étudiants de Solicode, qui veulent partager ou découvrir des expériences professionnelles, le **Blog des Lauréats** est une plateforme web qui permet de publier et de lire des témoignages et des conseils. Contrairement aux réseaux sociaux, notre plateforme regroupe les articles dans un seul espace organisé et dédié à Solicode.
 
 ---
 
 ## 3. Product Goal
 
-Créer une plateforme web simple qui permet :
+Créer une plateforme web simple et accessible qui permet :
 
 - Aux lauréats de publier des articles.
 - Aux étudiants de lire les témoignages.
 - De classer les articles par catégories.
 - À l'équipe pédagogique de gérer les publications.
 
-**Objectif final :** Partager les expériences et aider les étudiants à préparer leur avenir professionnel.
+**Objectif final :** Faciliter le partage des expériences et aider les étudiants à préparer leur avenir professionnel.
 
 ---
 
@@ -45,28 +52,24 @@ Créer une plateforme web simple qui permet :
 
 | Indicateur | Objectif |
 |---|---|
-| Lauréats participants | 30 lauréats |
+| Lauréats participants | 30 lauréats en 1 an |
 | Articles publiés | 50 articles en 6 mois |
 | Lectures | 500 visites par mois |
-| Temps de lecture | Plus de 2 minutes |
-| Qualité des articles | 90 % conformes |
-| Performance | Chargement sous 300 ms |
+| Temps de lecture | Plus de 2 minutes par article |
+| Qualité des articles | 90 % des articles validés |
+| Performance | Chargement inférieur à 300 ms |
 
 ---
 
 ## 5. Validation Formelle
 
-La vision et le Product Goal sont présentés au Groupe 1 (Product Owner) pour validation.
+La vision et le Product Goal sont présentés à l'équipe et au Groupe 1 (Product Owner) pour validation.
 
-| Rôle | Validation |
+| Rôle | Statut |
 |---|---|
-| Product Owner (Groupe 1) |en cours |
-| Équipe de développement | en cours |
+| Product Owner (Groupe 1) | En attente |
+| Équipe de développement | En attente |
 
-**Date :** 
+**Date de validation :** 
 
-**Statut :** En attente de validation.
-
----
-
-*Projet : Blog des Lauréats — Méthode Scrum*
+**Statut général :** En attente de validation.
