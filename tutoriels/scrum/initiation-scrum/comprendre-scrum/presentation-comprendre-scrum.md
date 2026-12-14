@@ -88,17 +88,6 @@ Dans notre façon de travailler, nous privilégions :
 **Definition of Done (DoD)**
 - Les critères de qualité qui permettent de dire qu’un travail est terminé.
 
----
-
-# Exemple : le projet Films
-
-**Objectif :** créer une application de gestion des produits.
-
-| Table | Rôle |
-|---|---|
-| `customers` | Clients |
-| `products` | Produits — table principale |
-| `collections` | Catégories de produits |
 
 ---
 
