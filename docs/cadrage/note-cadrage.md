@@ -28,7 +28,7 @@ Développer une plateforme web responsive permettant aux lauréats de partager l
 Toute modification du périmètre doit être validée par le Product Owner.
 
 ## 4. Parties prenantes
-- **Product Owner — Groupe 1 :** besoins, priorités et validation.
+- **Product Owner :** besoins, priorités et validation.
 - **Équipe de développement :** conception, développement et tests.
 - **Visiteurs :** consultation des articles et découverte des lauréats.
 - **Lauréats contributeurs :** partage de parcours et expériences.
