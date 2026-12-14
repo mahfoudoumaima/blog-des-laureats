@@ -11,35 +11,10 @@
 - **Test** — proposer une tâche, observer sans guider, noter les difficultés et décider de la suite.
 Le processus est itératif : un test peut faire revoir le prototype, l’idée ou le problème.
 
-### Schéma itératif
-```mermaid
-flowchart LR
-A[Empathie : comprendre] --> B[Définition : cadrer]
-B --> C[Idéation : explorer] --> D[Prototypage : matérialiser]
-D --> E[Test : observer] --> F{Apprentissage ?}
-F -- Oui --> A
-F -- Piste retenue --> G[Étape suivante]
-```
-
 ## 2. Le Double Diamant
 **Discover** explore le contexte; **Define** cadre le problème; **Develop** ouvre les solutions; **Deliver** les teste, les améliore ou les écarte.
 **Divergence** : ouvrir les observations et options. **Convergence** : synthétiser, comparer selon des critères et choisir la suite.
-### Schéma explicatif
-```mermaid
-flowchart LR
-A([Question]) --> B[DISCOVER : explorer]
-B --> C1[Usages]
-B --> C2[Contraintes]
-C1 --> D[DEFINE : cadrer]
-C2 --> D
-D --> E([Défi défini]) --> F[DEVELOP : ouvrir]
-F --> G1[Concept A]
-F --> G2[Concept B]
-G1 --> H[DELIVER : tester et choisir]
-G2 --> H
-H --> I([Solution améliorée])
-H -. apprentissages .-> D
-```
+
 **Correspondance :** Empathie → Discover; Définition → Define; Idéation → Develop; Prototypage → Develop puis Deliver; Test → Deliver, avec retours possibles.
 
 ## 3. Approche technique et centrée utilisateur
