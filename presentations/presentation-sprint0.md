@@ -47,7 +47,7 @@ footer: "Encadrant : ESSARRAJ Fouad | Solicode Tanger"
 - **Éléments révélés ou précisés pendant les échanges, à étudier avant toute intégration au périmètre :**
   - Des contenus pratiques sur la recherche de stage, la préparation aux entretiens et la compréhension du marché du travail.
   - Un annuaire des lauréats consultable avec des filtres, ainsi qu'une éventuelle visibilité pour les recruteurs.
-  - La présentation de portfolios publics et la vérification des profils/contenus par l'administration.
+  - La présentation de portfolios publics et laC vérification des profils/contenus par l'administration.
 - **Statut :** ces éléments sont des besoins ou pistes complémentaires ; ils ne remplacent pas le périmètre initial du MVP
   
 ---
