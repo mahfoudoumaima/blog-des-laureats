@@ -4,7 +4,7 @@
 
 ### Identité
 - **Âge :** 21 ans
-- **Statut :** Apprenant en 2ème année Développement Web
+- **Statut :** Apprenant en 1er année Développement Web
 - **Situation :** Prépare son premier stage et son entretien technique.
 
 ### Citation
