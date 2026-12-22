@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Découvrez les parcours, conseils et réussites des lauréats de Solicode Tanger.">
+  <title>Blog des Lauréats — Solicode Tanger</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "DM Sans", sans-serif;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+    }
+
+    body { margin: 0; background: var(--slate-50); color: var(--slate-900); }
+    h1, h2, h3, .brand { font-family: "Manrope", sans-serif; }
+    [x-cloak] { display: none !important; }
+    .page-shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .nav-link { color: #475569; font-size: .9rem; font-weight: 600; transition: color .2s ease; }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--indigo); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(118deg, #4338ca 0%, #4f46e5 54%, #6366f1 100%);
+      color: white;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .hero::before { width: 510px; height: 510px; top: -290px; right: 3%; }
+    .hero::after { width: 390px; height: 390px; bottom: -290px; left: 34%; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 64px; padding-block: 82px 88px; }
+    .hero-title { max-width: 650px; font-size: clamp(2.45rem, 5vw, 4.1rem); line-height: 1.08; letter-spacing: -.055em; }
+    .hero-copy { max-width: 530px; color: #e0e7ff; font-size: 1.08rem; line-height: 1.8; }
+    .hero-art { position: relative; min-height: 330px; }
+    .hero-photo { position: absolute; inset: 5px 25px 6px 10px; overflow: hidden; border: 6px solid rgb(255 255 255 / 17%); border-radius: 28px; transform: rotate(2deg); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, rgb(15 23 42 / 45%), transparent 58%); }
+    .featured-note {
+      position: absolute;
+      right: -5px;
+      bottom: 25px;
+      max-width: 230px;
+      padding: 17px 19px;
+      border: 1px solid rgb(255 255 255 / 75%);
+      border-radius: 16px;
+      background: white;
+      color: var(--slate-900);
+      box-shadow: 0 18px 45px rgb(15 23 42 / 20%);
+    }
+    .section-space { padding-block: 74px 82px; }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; top: 50%; left: 17px; width: 19px; height: 19px; color: #94a3b8; transform: translateY(-50%); }
+    .search-input { width: min(390px, 100%); height: 48px; padding: 0 16px 0 46px; border: 1px solid #cbd5e1; border-radius: 10px; background: white; color: var(--slate-900); outline: none; transition: border-color .2s, box-shadow .2s; }
+    .search-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgb(79 70 229 / 14%); }
+    .filter-chip { min-height: 40px; padding: 9px 16px; border: 0; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: .86rem; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
+    .filter-chip:hover { background: #e2e8f0; transform: translateY(-1px); }
+    .filter-chip[aria-pressed="true"] { background: var(--indigo); color: white; }
+    .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .article-card { overflow: hidden; border: 1px solid var(--slate-200); border-radius: 16px; background: white; box-shadow: 0 2px 6px rgb(15 23 42 / 3%); transition: transform .22s ease, box-shadow .22s ease; }
+    .article-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgb(15 23 42 / 9%); }
+    .article-image { position: relative; height: 205px; overflow: hidden; background: #e0e7ff; }
+    .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .article-card:hover .article-image img { transform: scale(1.04); }
+    .category-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 10px; font-size: .72rem; font-weight: 700; line-height: 1; }
+    .badge-career { background: #dbeafe; color: #1d4ed8; }
+    .badge-laravel { background: #fee2e2; color: #b91c1c; }
+    .badge-insertion { background: #dcfce7; color: #15803d; }
+    .badge-architecture { background: #f3e8ff; color: #7e22ce; }
+    .article-content { padding: 21px 21px 19px; }
+    .article-title { display: block; min-height: 52px; color: var(--slate-900); font-size: 1.08rem; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+    .article-title:hover { color: var(--indigo); }
+    .article-summary { min-height: 66px; margin-top: 9px; color: var(--slate-600); font-size: .88rem; line-height: 1.65; }
+    .author-avatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 2px solid white; border-radius: 50%; background: #e0e7ff; color: #4338ca; font-size: .75rem; font-weight: 800; }
+    .read-link { color: var(--indigo); font-size: .88rem; font-weight: 700; }
+    .read-link:hover { color: var(--indigo-dark); }
+    .empty-state { border: 1px dashed #cbd5e1; border-radius: 18px; background: white; }
+    .community-banner { position: relative; overflow: hidden; border-radius: 22px; background: #eef2ff; }
+    .community-banner::after { position: absolute; top: -100px; right: -45px; width: 260px; height: 260px; border: 1px solid #c7d2fe; border-radius: 50%; content: ""; }
+    .footer-link { color: #cbd5e1; transition: color .2s ease; }
+    .footer-link:hover { color: white; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 28px; }
+      .hero-art { min-height: 285px; }
+      .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-shell { width: min(100% - 32px, 520px); }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; padding-block: 58px 62px; }
+      .hero-title { font-size: clamp(2.45rem, 12vw, 3.4rem); }
+      .hero-art { min-height: 250px; margin-inline: 8px; }
+      .hero-photo { inset: 4px 20px 4px 0; }
+      .featured-note { right: -8px; bottom: 15px; }
+      .section-space { padding-block: 54px 60px; }
+      .article-grid { grid-template-columns: 1fr; gap: 18px; }
+      .article-image { height: 220px; }
+      .article-title, .article-summary { min-height: auto; }
+    }
+  </style>
+</head>
+<body x-data="blogHome()" @keydown.escape.window="closeArticle()">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="page-shell flex min-h-[76px] items-center justify-between gap-5">
+      <a class="brand flex items-center gap-3 text-xl font-extrabold tracking-tight text-indigo-600" href="#accueil" aria-label="Blog des Lauréats, accueil">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H20M9 7h7M9 10h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>Blog des Lauréats</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
+        <a class="nav-link" href="#accueil">Accueil</a>
+        <a class="nav-link" href="#articles">Articles</a>
+        <a class="nav-link" href="#communaute">À propos</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a class="nav-link px-2 py-2" href="#articles">Explorer</a>
+        <a class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200" href="/login">
+          Espace Lauréat
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <button class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-slate-700 md:hidden" type="button" aria-label="Ouvrir le menu" :aria-expanded="mobileMenu" @click="mobileMenu = !mobileMenu">
+        <svg x-show="!mobileMenu" width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg x-show="mobileMenu" x-cloak width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav x-show="mobileMenu" x-cloak x-transition class="border-t border-slate-100 bg-white px-4 py-4 md:hidden" aria-label="Navigation mobile">
+      <div class="page-shell flex flex-col gap-4">
+        <a class="nav-link" href="#accueil" @click="mobileMenu = false">Accueil</a>
+        <a class="nav-link" href="#articles" @click="mobileMenu = false">Articles</a>
+        <a class="nav-link" href="#communaute" @click="mobileMenu = false">À propos</a>
+        <a class="inline-flex w-fit items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white" href="/login">Espace Lauréat</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="page-shell hero-inner hero-grid">
+        <div>
+          <p class="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-indigo-100">
+            <span class="h-2 w-2 rounded-full bg-emerald-300"></span>
+            La communauté Solicode Tanger
+          </p>
+          <h1 class="hero-title font-extrabold">Des parcours qui inspirent. Des expériences à partager.</h1>
+          <p class="hero-copy mt-6">Conseils, histoires et réussites professionnelles : découvrez la vie après Solicode à travers celles et ceux qui l’ont vécue.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50" href="#articles">
+              Découvrir les articles
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="text-sm font-medium text-indigo-100">Les conseils de la communauté, pour la communauté.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Lauréats de Solicode en discussion">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Une équipe échange autour d'un projet" fetchpriority="high">
+          </div>
+          <div class="featured-note">
+            <div class="flex items-center gap-1 text-amber-400" aria-label="Article à la une">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.8 2.5 5.1 5.6.8-4.1 4 .97 5.6L10 14.65l-4.97 2.62.95-5.58-4.06-4 5.61-.82L10 1.8Z"/></svg>
+              <span class="ml-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">À la une</span>
+            </div>
+            <p class="mt-2 font-bold leading-snug">Le premier emploi : ce que j’aurais aimé savoir</p>
+            <p class="mt-2 text-xs text-slate-500">Par Yassine El Amrani · 6 min</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles" class="section-space page-shell">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <p class="mb-2 text-sm font-bold uppercase tracking-[.12em] text-indigo-600">Le blog</p>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">À lire et à partager</h2>
+          <p class="mt-3 max-w-xl text-base leading-7 text-slate-600">Des retours d’expérience sincères et des conseils concrets pour avancer dans votre parcours.</p>
+        </div>
+        <label class="search-wrap block" for="article-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="article-search" class="search-input" type="search" x-model.debounce.200ms="search" placeholder="Rechercher un article..." autocomplete="off">
+        </label>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-2.5" role="group" aria-label="Filtrer par catégorie">
+        <template x-for="category in categories" :key="category">
+          <button type="button" class="filter-chip" :aria-pressed="activeCategory === category" @click="activeCategory = category" x-text="category"></button>
+        </template>
+      </div>
+
+      <div class="mb-5 mt-7 flex items-center justify-between gap-3">
+        <p class="text-sm text-slate-500" aria-live="polite">
+          <span class="font-semibold text-slate-700" x-text="filteredArticles.length"></span>
+          <span x-text="filteredArticles.length > 1 ? ' articles à découvrir' : ' article à découvrir'"></span>
+        </p>
+        <button x-show="search || activeCategory !== 'Tous'" x-cloak type="button" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700" @click="resetFilters()">Effacer les filtres</button>
+      </div>
+
+      <div class="article-grid" x-show="filteredArticles.length">
+        <template x-for="article in filteredArticles" :key="article.title">
+          <article class="article-card flex flex-col">
+            <div class="article-image">
+              <img :src="article.image" :alt="article.imageAlt" loading="lazy">
+            </div>
+            <div class="article-content flex flex-1 flex-col">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <span class="category-badge" :class="article.badgeClass" x-text="article.category"></span>
+                <span class="whitespace-nowrap text-xs text-slate-500" x-text="article.date"></span>
+              </div>
+              <button type="button" class="article-title text-left" @click="openArticle(article)" x-text="article.title"></button>
+              <p class="article-summary" x-text="article.summary"></p>
+              <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <span class="author-avatar" aria-hidden="true" x-text="article.initials"></span>
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-slate-800" x-text="article.author"></p>
+                    <p class="mt-0.5 text-xs text-slate-500" x-text="article.readingTime"></p>
+                  </div>
+                </div>
+                <button type="button" class="read-link shrink-0" @click="openArticle(article)">Lire l’article <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+
+      <div x-show="!filteredArticles.length" x-cloak class="empty-state px-6 py-14 text-center">
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-indigo-50 text-indigo-600">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Aucun article trouvé</h3>
+        <p class="mt-2 text-sm text-slate-500">Essayez un autre mot-clé ou choisissez une autre catégorie.</p>
+        <button type="button" class="mt-5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700" @click="resetFilters()">Réinitialiser les filtres</button>
+      </div>
+    </section>
+
+    <section id="communaute" class="page-shell pb-20">
+      <div class="community-banner flex flex-col items-start justify-between gap-7 px-7 py-9 sm:flex-row sm:items-center sm:px-10 sm:py-11">
+        <div class="relative z-10 max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-[.12em] text-indigo-600">Votre histoire compte</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Vous êtes lauréat Solicode ?</h2>
+          <p class="mt-3 max-w-xl leading-7 text-slate-600">Partagez votre expérience et aidez les prochaines générations à construire leur avenir professionnel.</p>
+        </div>
+        <a class="relative z-10 inline-flex shrink-0 items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700" href="/login">
+          Rejoindre la communauté
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="page-shell grid gap-9 py-10 sm:grid-cols-2 sm:items-center">
+      <div>
+        <a class="brand inline-flex items-center gap-2.5 text-lg font-extrabold text-white" href="#accueil">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-indigo-500 text-white" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H20M9 7h7M9 10h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          Blog des Lauréats
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-6 text-slate-400">Les parcours et les idées de la communauté Solicode Tanger, réunis au même endroit.</p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-3 sm:justify-end">
+        <a class="footer-link text-sm" href="#accueil">Accueil</a>
+        <a class="footer-link text-sm" href="#articles">Articles</a>
+        <a class="footer-link text-sm" href="/login">Espace Lauréat</a>
+      </div>
+      <div class="border-t border-slate-700 pt-5 text-xs text-slate-400 sm:col-span-2">
+        © 2026 Blog des Lauréats · Solicode Tanger
+      </div>
+    </div>
+  </footer>
+
+  <div x-show="selectedArticle" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4" @click.self="closeArticle()" role="presentation">
+    <section x-show="selectedArticle" x-transition class="relative my-auto w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-slate-700 shadow transition hover:bg-white" aria-label="Fermer l’article" @click="closeArticle()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <template x-if="selectedArticle">
+        <div>
+          <img class="h-56 w-full object-cover sm:h-72" :src="selectedArticle.image" :alt="selectedArticle.imageAlt">
+          <div class="p-6 sm:p-8">
+            <span class="category-badge" :class="selectedArticle.badgeClass" x-text="selectedArticle.category"></span>
+            <h2 id="modal-title" class="mt-4 text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl" x-text="selectedArticle.title"></h2>
+            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+              <span x-text="selectedArticle.author"></span><span aria-hidden="true">·</span><span x-text="selectedArticle.date"></span><span aria-hidden="true">·</span><span x-text="selectedArticle.readingTime"></span>
+            </div>
+            <p class="mt-6 leading-7 text-slate-600" x-text="selectedArticle.summary"></p>
+            <p class="mt-4 leading-7 text-slate-600">Dans cet article, notre lauréat partage les étapes qui ont marqué son parcours, les défis rencontrés et les conseils qu’il souhaite transmettre aux apprenants de Solicode.</p>
+            <div class="mt-7 flex justify-end">
+              <button type="button" class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700" @click="closeArticle()">Continuer à explorer</button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </section>
+  </div>
+
+  <script>
+    function blogHome() {
+      return {
+        search: "",
+        activeCategory: "Tous",
+        mobileMenu: false,
+        selectedArticle: null,
+        categories: [
+          "Tous",
+          "Conseils Carrière",
+          "Tutoriels Laravel",
+          "Insertion Professionnelle",
+          "Architecture & Bonnes Pratiques"
+        ],
+        articles: [
+          {
+            category: "Conseils Carrière",
+            badgeClass: "badge-career",
+            title: "Réussir son premier entretien technique",
+            summary: "Les questions les plus fréquentes, les bonnes habitudes à prendre et comment aborder un exercice de code avec confiance.",
+            author: "Yassine El Amrani",
+            initials: "YE",
+            date: "12 nov. 2026",
+            readingTime: "6 min de lecture",
+            image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80",
+            imageAlt: "Une personne prépare un entretien professionnel"
+          },
+          {
+            category: "Tutoriels Laravel",
+            badgeClass: "badge-laravel",
+            title: "Construire une API Laravel bien organisée",
+            summary: "Une approche claire pour structurer ses routes, valider les données et garder un projet facile à faire évoluer.",
+            author: "Oumaima Bennis",
+            initials: "OB",
+            date: "08 nov. 2026",
+            readingTime: "8 min de lecture",
+            image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80",
+            imageAlt: "Code affiché sur un écran d’ordinateur"
+          },
+          {
+            category: "Insertion Professionnelle",
+            badgeClass: "badge-insertion",
+            title: "Du projet de formation au premier emploi",
+            summary: "Comment valoriser ses projets, préparer son portfolio et faire ses premiers pas dans une équipe professionnelle.",
+            author: "Sara Aït Lahcen",
+            initials: "SA",
+            date: "03 nov. 2026",
+            readingTime: "5 min de lecture",
+            image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+            imageAlt: "Une équipe travaille ensemble autour d’un projet"
+          },
+          {
+            category: "Architecture & Bonnes Pratiques",
+            badgeClass: "badge-architecture",
+            title: "Penser son application avant de coder",
+            summary: "Quelques réflexes de conception pour clarifier les besoins, découper les fonctionnalités et éviter les impasses.",
+            author: "Hamza Tazi",
+            initials: "HT",
+            date: "28 oct. 2026",
+            readingTime: "7 min de lecture",
+            image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+            imageAlt: "Des notes et un ordinateur pour planifier un projet"
+          },
+          {
+            category: "Conseils Carrière",
+            badgeClass: "badge-career",
+            title: "Apprendre à présenter ses réalisations",
+            summary: "Raconter son travail avec simplicité : du problème rencontré aux choix techniques et au résultat obtenu.",
+            author: "Imane Chraibi",
+            initials: "IC",
+            date: "21 oct. 2026",
+            readingTime: "4 min de lecture",
+            image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+            imageAlt: "Une présentation de projet en équipe"
+          },
+          {
+            category: "Tutoriels Laravel",
+            badgeClass: "badge-laravel",
+            title: "Les migrations : garder une base cohérente",
+            summary: "Comprendre les migrations et adopter un flux de travail fiable pour faire évoluer le schéma de ses données.",
+            author: "Mehdi Alaoui",
+            initials: "MA",
+            date: "15 oct. 2026",
+            readingTime: "6 min de lecture",
+            image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80",
+            imageAlt: "Un écran d’ordinateur avec du code"
+          }
+        ],
+        get filteredArticles() {
+          const query = this.search.trim().toLocaleLowerCase("fr");
+          return this.articles.filter((article) => {
+            const matchesCategory = this.activeCategory === "Tous" || article.category === this.activeCategory;
+            const searchableText = `${article.title} ${article.summary} ${article.author} ${article.category}`.toLocaleLowerCase("fr");
+            return matchesCategory && (!query || searchableText.includes(query));
+          });
+        },
+        resetFilters() {
+          this.search = "";
+          this.activeCategory = "Tous";
+        },
+        openArticle(article) {
+          this.selectedArticle = article;
+          document.body.classList.add("overflow-hidden");
+        },
+        closeArticle() {
+          this.selectedArticle = null;
+          document.body.classList.remove("overflow-hidden");
+        }
+      };
+    }
+  </script>
+</body>
+</html>
