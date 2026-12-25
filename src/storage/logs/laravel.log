@@ -393,3 +393,26 @@
 #58 E:/blog-des-laureats/src/vendor/phpunit/phpunit/phpunit(104): PHPUnit/TextUI/Application->run(Array)
 #59 {main}
 "} 
+[2026-12-25 08:15:00] local.ERROR: The "intl" PHP extension is required to use the [format] method. {"exception":"[object] (RuntimeException(code: 0): The \"intl\" PHP extension is required to use the [format] method. at E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Support/Number.php:432)
+[stacktrace]
+#0 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Support/Number.php(39): Illuminate/Support/Number::ensureIntlExtensionIsInstalled()
+#1 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Support/Number.php(194): Illuminate/Support/Number::format(16, 2, NULL)
+#2 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(227): Illuminate/Support/Number::fileSize(16, 2)
+#3 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(197): Illuminate/Database/Console/TableCommand->displayForCli(Array)
+#4 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(105): Illuminate/Database/Console/TableCommand->display(Array)
+#5 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(42): Illuminate/Database/Console/TableCommand->handle(Object(Illuminate/Database/DatabaseManager))
+#6 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Container/Util.php(46): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#7 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(101): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#8 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(41): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#9 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Container/Container.php(811): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#10 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Console/Command.php(295): Illuminate/Container/Container->call(Array)
+#11 E:/blog-des-laureats/src/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#12 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Console/Command.php(264): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 E:/blog-des-laureats/src/vendor/symfony/console/Application.php(1127): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#14 E:/blog-des-laureats/src/vendor/symfony/console/Application.php(357): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/TableCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 E:/blog-des-laureats/src/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(212): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 E:/blog-des-laureats/src/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1239): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/blog-des-laureats/src/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#19 {main}
+"} 
